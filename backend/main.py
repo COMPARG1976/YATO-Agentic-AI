@@ -187,6 +187,19 @@ async def analyze_menu():
     return await revenue_agent.analyze_menu()
 
 
+@app.get("/api/revenue/ingredients")
+async def get_ingredients():
+    return {"ingredients": revenue_agent.ingredients_data["ingredients"]}
+
+
+@app.get("/api/revenue/bom/{dish_id}")
+async def get_bom(dish_id: str):
+    bom = revenue_agent.get_bom_detail(dish_id)
+    if not bom:
+        return {"error": f"BOM non trovata per il piatto {dish_id}"}
+    return bom
+
+
 @app.post("/api/revenue/chat")
 async def chat_stream(req: ChatRequest):
     async def event_generator():

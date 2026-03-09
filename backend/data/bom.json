@@ -1,0 +1,327 @@
+{
+  "version": "1.0",
+  "updated": "2025-01",
+  "kitchen_cost_per_minute": 0.15,
+  "dishes": [
+    {
+      "dish_id": "ANT001",
+      "dish_name": "Bruschetta al Pomodoro",
+      "prep_time_min": 8,
+      "ingredients": [
+        {"ingredient_id": "ING002", "name": "Pane casereccio", "quantity": 0.08, "unit": "kg", "unit_cost": 3.80, "line_cost": 0.30},
+        {"ingredient_id": "ING008", "name": "Pomodorini Pachino DOP", "quantity": 0.10, "unit": "kg", "unit_cost": 4.50, "line_cost": 0.45},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.018, "unit": "L", "unit_cost": 12.00, "line_cost": 0.22},
+        {"ingredient_id": "ING009", "name": "Basilico fresco", "quantity": 0.008, "unit": "kg", "unit_cost": 22.00, "line_cost": 0.18},
+        {"ingredient_id": "ING010", "name": "Aglio", "quantity": 0.005, "unit": "kg", "unit_cost": 6.00, "line_cost": 0.03},
+        {"ingredient_id": "ING066", "name": "Sale marino integrale", "quantity": 0.002, "unit": "kg", "unit_cost": 2.50, "line_cost": 0.01}
+      ],
+      "ingredient_cost": 1.19,
+      "kitchen_cost": 1.20,
+      "total_cost": 2.39
+    },
+    {
+      "dish_id": "ANT002",
+      "dish_name": "Vitello Tonnato",
+      "prep_time_min": 5,
+      "ingredients": [
+        {"ingredient_id": "ING011", "name": "Fesa di vitello piemontese", "quantity": 0.14, "unit": "kg", "unit_cost": 16.00, "line_cost": 2.24},
+        {"ingredient_id": "ING012", "name": "Tonno sott'olio premium", "quantity": 0.04, "unit": "kg", "unit_cost": 30.00, "line_cost": 1.20},
+        {"ingredient_id": "ING013", "name": "Capperi di Pantelleria", "quantity": 0.012, "unit": "kg", "unit_cost": 38.00, "line_cost": 0.46},
+        {"ingredient_id": "ING014", "name": "Acciughe del Cantabrico", "quantity": 0.010, "unit": "kg", "unit_cost": 32.00, "line_cost": 0.32},
+        {"ingredient_id": "ING003", "name": "Uova fresche", "quantity": 2, "unit": "pz", "unit_cost": 0.38, "line_cost": 0.76},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.015, "unit": "L", "unit_cost": 12.00, "line_cost": 0.18}
+      ],
+      "ingredient_cost": 5.16,
+      "kitchen_cost": 0.75,
+      "total_cost": 5.91
+    },
+    {
+      "dish_id": "ANT003",
+      "dish_name": "Carpaccio di Manzo Wagyu",
+      "prep_time_min": 10,
+      "ingredients": [
+        {"ingredient_id": "ING015", "name": "Manzo Wagyu A4", "quantity": 0.08, "unit": "kg", "unit_cost": 120.00, "line_cost": 9.60},
+        {"ingredient_id": "ING016", "name": "Rucola selvatica", "quantity": 0.04, "unit": "kg", "unit_cost": 9.00, "line_cost": 0.36},
+        {"ingredient_id": "ING006", "name": "Parmigiano Reggiano 36m", "quantity": 0.02, "unit": "kg", "unit_cost": 28.00, "line_cost": 0.56},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.010, "unit": "L", "unit_cost": 12.00, "line_cost": 0.12},
+        {"ingredient_id": "ING044", "name": "Limone", "quantity": 0.03, "unit": "kg", "unit_cost": 3.50, "line_cost": 0.11}
+      ],
+      "ingredient_cost": 10.75,
+      "kitchen_cost": 1.50,
+      "total_cost": 12.25
+    },
+    {
+      "dish_id": "ANT004",
+      "dish_name": "Antipasto Misto di Mare",
+      "prep_time_min": 12,
+      "ingredients": [
+        {"ingredient_id": "ING017", "name": "Gamberi rossi di Mazara", "quantity": 0.06, "unit": "kg", "unit_cost": 58.00, "line_cost": 3.48},
+        {"ingredient_id": "ING018", "name": "Polpo fresco", "quantity": 0.10, "unit": "kg", "unit_cost": 18.00, "line_cost": 1.80},
+        {"ingredient_id": "ING019", "name": "Capesante fresche", "quantity": 0.05, "unit": "kg", "unit_cost": 48.00, "line_cost": 2.40},
+        {"ingredient_id": "ING020", "name": "Alici marinate", "quantity": 0.04, "unit": "kg", "unit_cost": 28.00, "line_cost": 1.12},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.018, "unit": "L", "unit_cost": 12.00, "line_cost": 0.22},
+        {"ingredient_id": "ING044", "name": "Limone", "quantity": 0.02, "unit": "kg", "unit_cost": 3.50, "line_cost": 0.07}
+      ],
+      "ingredient_cost": 9.09,
+      "kitchen_cost": 1.80,
+      "total_cost": 10.89
+    },
+    {
+      "dish_id": "PRI001",
+      "dish_name": "Tagliatelle al Ragu Bolognese",
+      "prep_time_min": 12,
+      "ingredients": [
+        {"ingredient_id": "ING001", "name": "Farina 00", "quantity": 0.12, "unit": "kg", "unit_cost": 1.20, "line_cost": 0.14},
+        {"ingredient_id": "ING003", "name": "Uova fresche", "quantity": 2, "unit": "pz", "unit_cost": 0.38, "line_cost": 0.76},
+        {"ingredient_id": "ING022", "name": "Macinato di manzo", "quantity": 0.08, "unit": "kg", "unit_cost": 16.00, "line_cost": 1.28},
+        {"ingredient_id": "ING023", "name": "Macinato di maiale", "quantity": 0.04, "unit": "kg", "unit_cost": 10.00, "line_cost": 0.40},
+        {"ingredient_id": "ING024", "name": "Vino rosso da cucina", "quantity": 0.03, "unit": "L", "unit_cost": 5.50, "line_cost": 0.17},
+        {"ingredient_id": "ING005", "name": "Parmigiano Reggiano 24m", "quantity": 0.02, "unit": "kg", "unit_cost": 22.00, "line_cost": 0.44},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.010, "unit": "L", "unit_cost": 12.00, "line_cost": 0.12},
+        {"ingredient_id": "ING008", "name": "Pomodorini Pachino DOP", "quantity": 0.05, "unit": "kg", "unit_cost": 4.50, "line_cost": 0.23}
+      ],
+      "ingredient_cost": 3.54,
+      "kitchen_cost": 1.80,
+      "total_cost": 5.34
+    },
+    {
+      "dish_id": "PRI002",
+      "dish_name": "Risotto ai Funghi Porcini",
+      "prep_time_min": 18,
+      "ingredients": [
+        {"ingredient_id": "ING025", "name": "Riso Carnaroli invecchiato", "quantity": 0.10, "unit": "kg", "unit_cost": 6.50, "line_cost": 0.65},
+        {"ingredient_id": "ING026", "name": "Porcini freschi", "quantity": 0.08, "unit": "kg", "unit_cost": 35.00, "line_cost": 2.80},
+        {"ingredient_id": "ING027", "name": "Porcini secchi", "quantity": 0.008, "unit": "kg", "unit_cost": 120.00, "line_cost": 0.96},
+        {"ingredient_id": "ING028", "name": "Vino bianco Vermentino", "quantity": 0.04, "unit": "L", "unit_cost": 8.00, "line_cost": 0.32},
+        {"ingredient_id": "ING004", "name": "Burro Occelli", "quantity": 0.025, "unit": "kg", "unit_cost": 18.00, "line_cost": 0.45},
+        {"ingredient_id": "ING006", "name": "Parmigiano Reggiano 36m", "quantity": 0.025, "unit": "kg", "unit_cost": 28.00, "line_cost": 0.70}
+      ],
+      "ingredient_cost": 5.88,
+      "kitchen_cost": 2.70,
+      "total_cost": 8.58
+    },
+    {
+      "dish_id": "PRI003",
+      "dish_name": "Spaghetti alle Vongole",
+      "prep_time_min": 15,
+      "ingredients": [
+        {"ingredient_id": "ING029", "name": "Spaghetti Gragnano IGP", "quantity": 0.10, "unit": "kg", "unit_cost": 5.00, "line_cost": 0.50},
+        {"ingredient_id": "ING030", "name": "Vongole veraci fresche", "quantity": 0.25, "unit": "kg", "unit_cost": 22.00, "line_cost": 5.50},
+        {"ingredient_id": "ING010", "name": "Aglio", "quantity": 0.008, "unit": "kg", "unit_cost": 6.00, "line_cost": 0.05},
+        {"ingredient_id": "ING031", "name": "Peperoncino fresco", "quantity": 0.003, "unit": "kg", "unit_cost": 12.00, "line_cost": 0.04},
+        {"ingredient_id": "ING032", "name": "Prezzemolo fresco", "quantity": 0.010, "unit": "kg", "unit_cost": 10.00, "line_cost": 0.10},
+        {"ingredient_id": "ING028", "name": "Vino bianco Vermentino", "quantity": 0.05, "unit": "L", "unit_cost": 8.00, "line_cost": 0.40},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.025, "unit": "L", "unit_cost": 12.00, "line_cost": 0.30}
+      ],
+      "ingredient_cost": 6.89,
+      "kitchen_cost": 2.25,
+      "total_cost": 9.14
+    },
+    {
+      "dish_id": "PRI004",
+      "dish_name": "Gnocchi al Gorgonzola e Noci",
+      "prep_time_min": 14,
+      "ingredients": [
+        {"ingredient_id": "ING033", "name": "Patate", "quantity": 0.22, "unit": "kg", "unit_cost": 1.80, "line_cost": 0.40},
+        {"ingredient_id": "ING001", "name": "Farina 00", "quantity": 0.06, "unit": "kg", "unit_cost": 1.20, "line_cost": 0.07},
+        {"ingredient_id": "ING003", "name": "Uova fresche", "quantity": 1, "unit": "pz", "unit_cost": 0.38, "line_cost": 0.38},
+        {"ingredient_id": "ING034", "name": "Gorgonzola DOP piccante", "quantity": 0.06, "unit": "kg", "unit_cost": 18.00, "line_cost": 1.08},
+        {"ingredient_id": "ING035", "name": "Noci sgusciate", "quantity": 0.025, "unit": "kg", "unit_cost": 24.00, "line_cost": 0.60},
+        {"ingredient_id": "ING036", "name": "Miele di acacia", "quantity": 0.010, "unit": "kg", "unit_cost": 14.00, "line_cost": 0.14},
+        {"ingredient_id": "ING058", "name": "Panna fresca", "quantity": 0.04, "unit": "L", "unit_cost": 5.50, "line_cost": 0.22}
+      ],
+      "ingredient_cost": 2.89,
+      "kitchen_cost": 2.10,
+      "total_cost": 4.99
+    },
+    {
+      "dish_id": "PRI005",
+      "dish_name": "Minestrone della Tradizione",
+      "prep_time_min": 10,
+      "ingredients": [
+        {"ingredient_id": "ING037", "name": "Verdure miste di stagione", "quantity": 0.22, "unit": "kg", "unit_cost": 3.50, "line_cost": 0.77},
+        {"ingredient_id": "ING038", "name": "Legumi misti", "quantity": 0.08, "unit": "kg", "unit_cost": 4.20, "line_cost": 0.34},
+        {"ingredient_id": "ING029", "name": "Spaghetti Gragnano IGP", "quantity": 0.05, "unit": "kg", "unit_cost": 5.00, "line_cost": 0.25},
+        {"ingredient_id": "ING039", "name": "Pesto basilico genovese DOP", "quantity": 0.025, "unit": "kg", "unit_cost": 25.00, "line_cost": 0.63},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.015, "unit": "L", "unit_cost": 12.00, "line_cost": 0.18}
+      ],
+      "ingredient_cost": 2.17,
+      "kitchen_cost": 1.50,
+      "total_cost": 3.67
+    },
+    {
+      "dish_id": "PRI006",
+      "dish_name": "Tortellini in Brodo",
+      "prep_time_min": 10,
+      "ingredients": [
+        {"ingredient_id": "ING001", "name": "Farina 00", "quantity": 0.12, "unit": "kg", "unit_cost": 1.20, "line_cost": 0.14},
+        {"ingredient_id": "ING003", "name": "Uova fresche", "quantity": 1, "unit": "pz", "unit_cost": 0.38, "line_cost": 0.38},
+        {"ingredient_id": "ING040", "name": "Mortadella Bologna IGP", "quantity": 0.04, "unit": "kg", "unit_cost": 12.00, "line_cost": 0.48},
+        {"ingredient_id": "ING041", "name": "Prosciutto crudo Parma DOP", "quantity": 0.030, "unit": "kg", "unit_cost": 48.00, "line_cost": 1.44},
+        {"ingredient_id": "ING005", "name": "Parmigiano Reggiano 24m", "quantity": 0.025, "unit": "kg", "unit_cost": 22.00, "line_cost": 0.55},
+        {"ingredient_id": "ING042", "name": "Brodo di cappone fatto in casa", "quantity": 0.25, "unit": "L", "unit_cost": 5.00, "line_cost": 1.25}
+      ],
+      "ingredient_cost": 4.24,
+      "kitchen_cost": 1.50,
+      "total_cost": 5.74
+    },
+    {
+      "dish_id": "SEC001",
+      "dish_name": "Ossobuco alla Milanese",
+      "prep_time_min": 20,
+      "ingredients": [
+        {"ingredient_id": "ING043", "name": "Ossobuco di vitello", "quantity": 0.30, "unit": "kg", "unit_cost": 28.00, "line_cost": 8.40},
+        {"ingredient_id": "ING025", "name": "Riso Carnaroli invecchiato", "quantity": 0.10, "unit": "kg", "unit_cost": 6.50, "line_cost": 0.65},
+        {"ingredient_id": "ING045", "name": "Zafferano DOP", "quantity": 0.3, "unit": "g", "unit_cost": 8.00, "line_cost": 2.40},
+        {"ingredient_id": "ING004", "name": "Burro Occelli", "quantity": 0.030, "unit": "kg", "unit_cost": 18.00, "line_cost": 0.54},
+        {"ingredient_id": "ING005", "name": "Parmigiano Reggiano 24m", "quantity": 0.025, "unit": "kg", "unit_cost": 22.00, "line_cost": 0.55},
+        {"ingredient_id": "ING024", "name": "Vino rosso da cucina", "quantity": 0.05, "unit": "L", "unit_cost": 5.50, "line_cost": 0.28},
+        {"ingredient_id": "ING044", "name": "Limone", "quantity": 0.03, "unit": "kg", "unit_cost": 3.50, "line_cost": 0.11},
+        {"ingredient_id": "ING032", "name": "Prezzemolo fresco", "quantity": 0.008, "unit": "kg", "unit_cost": 10.00, "line_cost": 0.08}
+      ],
+      "ingredient_cost": 13.01,
+      "kitchen_cost": 3.00,
+      "total_cost": 16.01
+    },
+    {
+      "dish_id": "SEC002",
+      "dish_name": "Bistecca alla Fiorentina 400g",
+      "prep_time_min": 25,
+      "ingredients": [
+        {"ingredient_id": "ING046", "name": "Manzo Black Angus", "quantity": 0.45, "unit": "kg", "unit_cost": 48.00, "line_cost": 21.60},
+        {"ingredient_id": "ING067", "name": "Fagioli borlotti", "quantity": 0.10, "unit": "kg", "unit_cost": 4.00, "line_cost": 0.40},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.020, "unit": "L", "unit_cost": 12.00, "line_cost": 0.24},
+        {"ingredient_id": "ING053", "name": "Rosmarino fresco", "quantity": 0.005, "unit": "kg", "unit_cost": 10.00, "line_cost": 0.05},
+        {"ingredient_id": "ING066", "name": "Sale marino integrale", "quantity": 0.005, "unit": "kg", "unit_cost": 2.50, "line_cost": 0.01}
+      ],
+      "ingredient_cost": 22.30,
+      "kitchen_cost": 3.75,
+      "total_cost": 26.05
+    },
+    {
+      "dish_id": "SEC003",
+      "dish_name": "Cotoletta alla Milanese",
+      "prep_time_min": 18,
+      "ingredients": [
+        {"ingredient_id": "ING048", "name": "Lombata di vitello", "quantity": 0.22, "unit": "kg", "unit_cost": 32.00, "line_cost": 7.04},
+        {"ingredient_id": "ING003", "name": "Uova fresche", "quantity": 2, "unit": "pz", "unit_cost": 0.38, "line_cost": 0.76},
+        {"ingredient_id": "ING050", "name": "Pangrattato di polenta", "quantity": 0.06, "unit": "kg", "unit_cost": 4.50, "line_cost": 0.27},
+        {"ingredient_id": "ING004", "name": "Burro Occelli", "quantity": 0.04, "unit": "kg", "unit_cost": 18.00, "line_cost": 0.72},
+        {"ingredient_id": "ING049", "name": "Radicchio trevisano", "quantity": 0.08, "unit": "kg", "unit_cost": 5.50, "line_cost": 0.44},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.015, "unit": "L", "unit_cost": 12.00, "line_cost": 0.18}
+      ],
+      "ingredient_cost": 9.41,
+      "kitchen_cost": 2.70,
+      "total_cost": 12.11
+    },
+    {
+      "dish_id": "SEC004",
+      "dish_name": "Saltimbocca alla Romana",
+      "prep_time_min": 12,
+      "ingredients": [
+        {"ingredient_id": "ING011", "name": "Fesa di vitello piemontese", "quantity": 0.18, "unit": "kg", "unit_cost": 16.00, "line_cost": 2.88},
+        {"ingredient_id": "ING041", "name": "Prosciutto crudo Parma DOP", "quantity": 0.04, "unit": "kg", "unit_cost": 48.00, "line_cost": 1.92},
+        {"ingredient_id": "ING051", "name": "Salvia fresca", "quantity": 0.005, "unit": "kg", "unit_cost": 20.00, "line_cost": 0.10},
+        {"ingredient_id": "ING004", "name": "Burro Occelli", "quantity": 0.020, "unit": "kg", "unit_cost": 18.00, "line_cost": 0.36},
+        {"ingredient_id": "ING028", "name": "Vino bianco Vermentino", "quantity": 0.04, "unit": "L", "unit_cost": 8.00, "line_cost": 0.32}
+      ],
+      "ingredient_cost": 5.58,
+      "kitchen_cost": 1.80,
+      "total_cost": 7.38
+    },
+    {
+      "dish_id": "SEC005",
+      "dish_name": "Branzino al Forno con Verdure",
+      "prep_time_min": 22,
+      "ingredients": [
+        {"ingredient_id": "ING052", "name": "Branzino intero da acquacoltura", "quantity": 0.65, "unit": "kg", "unit_cost": 16.00, "line_cost": 10.40},
+        {"ingredient_id": "ING033", "name": "Patate", "quantity": 0.15, "unit": "kg", "unit_cost": 1.80, "line_cost": 0.27},
+        {"ingredient_id": "ING008", "name": "Pomodorini Pachino DOP", "quantity": 0.08, "unit": "kg", "unit_cost": 4.50, "line_cost": 0.36},
+        {"ingredient_id": "ING013", "name": "Capperi di Pantelleria", "quantity": 0.010, "unit": "kg", "unit_cost": 38.00, "line_cost": 0.38},
+        {"ingredient_id": "ING053", "name": "Rosmarino fresco", "quantity": 0.005, "unit": "kg", "unit_cost": 10.00, "line_cost": 0.05},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.025, "unit": "L", "unit_cost": 12.00, "line_cost": 0.30}
+      ],
+      "ingredient_cost": 11.76,
+      "kitchen_cost": 3.30,
+      "total_cost": 15.06
+    },
+    {
+      "dish_id": "SEC006",
+      "dish_name": "Tagliata di Manzo al Rosmarino",
+      "prep_time_min": 15,
+      "ingredients": [
+        {"ingredient_id": "ING046", "name": "Manzo Black Angus", "quantity": 0.18, "unit": "kg", "unit_cost": 48.00, "line_cost": 8.64},
+        {"ingredient_id": "ING016", "name": "Rucola selvatica", "quantity": 0.04, "unit": "kg", "unit_cost": 9.00, "line_cost": 0.36},
+        {"ingredient_id": "ING006", "name": "Parmigiano Reggiano 36m", "quantity": 0.020, "unit": "kg", "unit_cost": 28.00, "line_cost": 0.56},
+        {"ingredient_id": "ING047", "name": "Aceto balsamico IGP", "quantity": 0.015, "unit": "L", "unit_cost": 28.00, "line_cost": 0.42},
+        {"ingredient_id": "ING053", "name": "Rosmarino fresco", "quantity": 0.005, "unit": "kg", "unit_cost": 10.00, "line_cost": 0.05},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.015, "unit": "L", "unit_cost": 12.00, "line_cost": 0.18},
+        {"ingredient_id": "ING010", "name": "Aglio", "quantity": 0.005, "unit": "kg", "unit_cost": 6.00, "line_cost": 0.03}
+      ],
+      "ingredient_cost": 10.24,
+      "kitchen_cost": 2.25,
+      "total_cost": 12.49
+    },
+    {
+      "dish_id": "DES001",
+      "dish_name": "Tiramisu della Casa",
+      "prep_time_min": 5,
+      "ingredients": [
+        {"ingredient_id": "ING054", "name": "Mascarpone", "quantity": 0.08, "unit": "kg", "unit_cost": 14.00, "line_cost": 1.12},
+        {"ingredient_id": "ING003", "name": "Uova fresche", "quantity": 2, "unit": "pz", "unit_cost": 0.38, "line_cost": 0.76},
+        {"ingredient_id": "ING055", "name": "Savoiardi", "quantity": 0.045, "unit": "kg", "unit_cost": 8.50, "line_cost": 0.38},
+        {"ingredient_id": "ING056", "name": "Caffe espresso", "quantity": 0.04, "unit": "L", "unit_cost": 18.00, "line_cost": 0.72},
+        {"ingredient_id": "ING057", "name": "Cacao amaro in polvere", "quantity": 0.008, "unit": "kg", "unit_cost": 18.00, "line_cost": 0.14},
+        {"ingredient_id": "ING065", "name": "Zucchero semolato", "quantity": 0.025, "unit": "kg", "unit_cost": 1.50, "line_cost": 0.04}
+      ],
+      "ingredient_cost": 3.16,
+      "kitchen_cost": 0.75,
+      "total_cost": 3.91
+    },
+    {
+      "dish_id": "DES002",
+      "dish_name": "Panna Cotta ai Frutti di Bosco",
+      "prep_time_min": 4,
+      "ingredients": [
+        {"ingredient_id": "ING058", "name": "Panna fresca", "quantity": 0.15, "unit": "L", "unit_cost": 5.50, "line_cost": 0.83},
+        {"ingredient_id": "ING059", "name": "Vaniglia Bourbon in bacca", "quantity": 1, "unit": "g", "unit_cost": 0.80, "line_cost": 0.80},
+        {"ingredient_id": "ING065", "name": "Zucchero semolato", "quantity": 0.020, "unit": "kg", "unit_cost": 1.50, "line_cost": 0.03},
+        {"ingredient_id": "ING060", "name": "Frutti di bosco freschi", "quantity": 0.06, "unit": "kg", "unit_cost": 18.00, "line_cost": 1.08}
+      ],
+      "ingredient_cost": 2.74,
+      "kitchen_cost": 0.60,
+      "total_cost": 3.34
+    },
+    {
+      "dish_id": "DES003",
+      "dish_name": "Cannoli Siciliani",
+      "prep_time_min": 6,
+      "ingredients": [
+        {"ingredient_id": "ING001", "name": "Farina 00", "quantity": 0.05, "unit": "kg", "unit_cost": 1.20, "line_cost": 0.06},
+        {"ingredient_id": "ING061", "name": "Ricotta di pecora siciliana", "quantity": 0.08, "unit": "kg", "unit_cost": 12.00, "line_cost": 0.96},
+        {"ingredient_id": "ING062", "name": "Cioccolato fondente 70%", "quantity": 0.015, "unit": "kg", "unit_cost": 22.00, "line_cost": 0.33},
+        {"ingredient_id": "ING063", "name": "Pistacchio di Bronte DOP", "quantity": 0.010, "unit": "kg", "unit_cost": 98.00, "line_cost": 0.98},
+        {"ingredient_id": "ING065", "name": "Zucchero semolato", "quantity": 0.020, "unit": "kg", "unit_cost": 1.50, "line_cost": 0.03},
+        {"ingredient_id": "ING007", "name": "Olio EVO Siciliano", "quantity": 0.03, "unit": "L", "unit_cost": 12.00, "line_cost": 0.36}
+      ],
+      "ingredient_cost": 2.72,
+      "kitchen_cost": 0.90,
+      "total_cost": 3.62
+    },
+    {
+      "dish_id": "DES004",
+      "dish_name": "Semifreddo al Pistacchio di Bronte",
+      "prep_time_min": 5,
+      "ingredients": [
+        {"ingredient_id": "ING063", "name": "Pistacchio di Bronte DOP", "quantity": 0.025, "unit": "kg", "unit_cost": 98.00, "line_cost": 2.45},
+        {"ingredient_id": "ING058", "name": "Panna fresca", "quantity": 0.08, "unit": "L", "unit_cost": 5.50, "line_cost": 0.44},
+        {"ingredient_id": "ING003", "name": "Uova fresche", "quantity": 2, "unit": "pz", "unit_cost": 0.38, "line_cost": 0.76},
+        {"ingredient_id": "ING065", "name": "Zucchero semolato", "quantity": 0.030, "unit": "kg", "unit_cost": 1.50, "line_cost": 0.05},
+        {"ingredient_id": "ING064", "name": "Mandorle tostate", "quantity": 0.020, "unit": "kg", "unit_cost": 28.00, "line_cost": 0.56}
+      ],
+      "ingredient_cost": 4.26,
+      "kitchen_cost": 0.75,
+      "total_cost": 5.01
+    }
+  ]
+}

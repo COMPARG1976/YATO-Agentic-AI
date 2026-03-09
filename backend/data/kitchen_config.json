@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "updated": "2025-01",
+  "kitchen_cost_per_minute": 0.15,
+  "kitchen_daily_fixed_cost_eur": 280,
+  "avg_dishes_per_day": 80,
+  "note": "Costo cucina per piatto = prep_time_min × kitchen_cost_per_minute (€/min). Include: stipendio chef pro-quota, energia, ammortamento attrezzature."
+}

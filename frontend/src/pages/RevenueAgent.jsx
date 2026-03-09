@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
-  PieChart, Pie, Cell, Legend,
+  PieChart, Pie, Cell,
 } from 'recharts'
-import { TrendingUp, TrendingDown, Minus, Send, Bot, User, RefreshCw, Sparkles, AlertTriangle, ArrowUp, ArrowDown } from 'lucide-react'
+import {
+  TrendingUp, TrendingDown, Minus, Send, Bot, User, RefreshCw,
+  Sparkles, AlertTriangle, ArrowUp, ArrowDown, ChevronDown, ChevronRight,
+  FlaskConical,
+} from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import axios from 'axios'
 
@@ -30,12 +34,55 @@ function renderMd(text) {
     .replace(/\n/g, '<br/>')
 }
 
+// ── BOM expandable row ───────────────────────────────────
+function BomRow({ dish }) {
+  const ings = dish.bom_ingredients ?? []
+  return (
+    <tr>
+      <td colSpan={7} className="px-0 py-0 bg-navy-50/70 border-t border-navy-100">
+        <div className="px-6 py-3">
+          <div className="flex items-center gap-6 mb-2.5 text-[11px] font-semibold text-navy-600">
+            <span className="flex items-center gap-1">
+              <FlaskConical size={12} className="text-navy-400" />
+              BOM — costo ingredienti:
+              <span className="text-navy-800 font-bold ml-1">€{dish.ingredient_cost?.toFixed(2)}</span>
+            </span>
+            <span>
+              Costo cucina ({dish.bom_prep_time_min} min × €0.15):
+              <span className="text-navy-800 font-bold ml-1">€{dish.kitchen_cost?.toFixed(2)}</span>
+            </span>
+            <span>
+              Costo totale:
+              <span className={`font-bold ml-1 ${dish.food_cost_pct > 40 ? 'text-red-600' : dish.food_cost_pct > 30 ? 'text-amber-600' : 'text-emerald-600'}`}>
+                €{dish.total_cost?.toFixed(2)}
+              </span>
+            </span>
+          </div>
+          {ings.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {ings.map((ing, i) => (
+                <span key={i}
+                  className="inline-flex items-center gap-1 bg-white border border-navy-100 rounded-lg px-2 py-0.5 text-[10px] text-navy-600">
+                  <span className="font-medium text-navy-700">{ing.name}</span>
+                  <span className="text-navy-400">{ing.quantity}{ing.unit}</span>
+                  <span className="text-emerald-700 font-semibold">€{ing.line_cost?.toFixed(2)}</span>
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </td>
+    </tr>
+  )
+}
+
 export default function RevenueAgent() {
   const [dashboard, setDashboard] = useState(null)
   const [analysis, setAnalysis]   = useState(null)
   const [analyzing, setAnalyzing] = useState(false)
+  const [expandedRows, setExpandedRows] = useState(new Set())
   const [messages, setMessages]   = useState([
-    { role: 'assistant', content: 'Ciao! Sono il tuo consulente AI per il Ristorante YATO. Posso analizzare i tuoi dati di vendita, confrontarmi con trend di mercato (Gambero Rosso, competitor) e aiutarti a ottimizzare il menu. Come posso aiutarti?' }
+    { role: 'assistant', content: 'Ciao! Sono il tuo consulente AI per il Ristorante YATO. Posso analizzare i tuoi dati di vendita (food cost da BOM reale), confrontarmi con trend di mercato e simulare il costo di nuovi piatti. Come posso aiutarti?' }
   ])
   const [input, setInput]         = useState('')
   const [streaming, setStreaming]  = useState(false)
@@ -49,6 +96,14 @@ export default function RevenueAgent() {
   useEffect(() => {
     if (chatRef.current) chatRef.current.scrollTop = chatRef.current.scrollHeight
   }, [messages])
+
+  const toggleRow = (id) => {
+    setExpandedRows(prev => {
+      const next = new Set(prev)
+      next.has(id) ? next.delete(id) : next.add(id)
+      return next
+    })
+  }
 
   // ── Full AI analysis ─────────────────────────────────
   const runAnalysis = async () => {
@@ -70,8 +125,6 @@ export default function RevenueAgent() {
     const history = messages.filter(m => m.role !== 'system')
     setMessages(prev => [...prev, { role: 'user', content: msg }])
     setStreaming(true)
-
-    // Placeholder for streaming response
     setMessages(prev => [...prev, { role: 'assistant', content: '', streaming: true }])
 
     const ctrl = new AbortController()
@@ -85,7 +138,7 @@ export default function RevenueAgent() {
         signal: ctrl.signal,
       })
 
-      const reader = resp.body.getReader()
+      const reader  = resp.body.getReader()
       const decoder = new TextDecoder()
       let buffer = ''
       let accumulated = ''
@@ -131,13 +184,13 @@ export default function RevenueAgent() {
     }
   }
 
-  const kpis = dashboard?.kpis
-  const dishes = dashboard?.dishes ?? []
+  const kpis       = dashboard?.kpis
+  const dishes     = dashboard?.dishes ?? []
   const categories = dashboard?.categories ?? {}
 
-  const top10 = [...dishes].sort((a, b) => b.revenue_90d - a.revenue_90d).slice(0, 10)
+  const top10   = [...dishes].sort((a, b) => b.revenue_90d - a.revenue_90d).slice(0, 10)
   const pieData = Object.entries(categories).map(([key, val]) => ({
-    name: CAT_LABELS[key] ?? key,
+    name:  CAT_LABELS[key] ?? key,
     value: Math.round(val.revenue),
     color: CAT_COLORS[key] ?? '#888',
   }))
@@ -150,7 +203,7 @@ export default function RevenueAgent() {
           <h1 className="text-2xl font-bold text-navy-800 flex items-center gap-2">
             <TrendingUp size={22} className="text-gold-500" /> Revenue Agent
           </h1>
-          <p className="text-sm text-navy-500 mt-0.5">Analisi menu · Food cost · Marginalità · Chat AI con fonti esterne</p>
+          <p className="text-sm text-navy-500 mt-0.5">Analisi BOM reale · Food cost · Marginalità · Chat AI con fonti esterne</p>
         </div>
         <button onClick={runAnalysis} disabled={analyzing} className="btn-gold flex items-center gap-2">
           {analyzing ? <RefreshCw size={14} className="animate-spin" /> : <Sparkles size={14} />}
@@ -163,7 +216,7 @@ export default function RevenueAgent() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: 'Revenue 90 giorni', value: `€${kpis.total_revenue_90d.toLocaleString('it-IT', { maximumFractionDigits: 0 })}`, sub: null, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-            { label: 'Margine medio', value: `${kpis.avg_margin_pct}%`, sub: `target 70%`, color: kpis.avg_margin_pct >= 70 ? 'text-emerald-600' : 'text-amber-600', bg: kpis.avg_margin_pct >= 70 ? 'bg-emerald-50' : 'bg-amber-50' },
+            { label: 'Margine medio', value: `${kpis.avg_margin_pct}%`, sub: 'target 70%', color: kpis.avg_margin_pct >= 70 ? 'text-emerald-600' : 'text-amber-600', bg: kpis.avg_margin_pct >= 70 ? 'bg-emerald-50' : 'bg-amber-50' },
             { label: 'Best Seller', value: kpis.best_seller, sub: `${kpis.best_seller_qty} pz / 90gg`, color: 'text-navy-700', bg: 'bg-navy-50' },
             { label: 'Piatti fuori target', value: kpis.dishes_under_target, sub: `food cost > ${kpis.target_food_cost_pct}%`, color: 'text-red-600', bg: 'bg-red-50' },
           ].map((k, i) => (
@@ -228,47 +281,69 @@ export default function RevenueAgent() {
             </ResponsiveContainer>
           </div>
 
-          {/* Dish table */}
+          {/* Dish table with BOM expansion */}
           <div className="card overflow-hidden p-0">
-            <div className="px-5 py-3 border-b border-navy-100">
-              <p className="text-sm font-semibold text-navy-700">Dettaglio piatti · marginalità</p>
+            <div className="px-5 py-3 border-b border-navy-100 flex items-center justify-between">
+              <p className="text-sm font-semibold text-navy-700">Dettaglio piatti · marginalità BOM</p>
+              <span className="text-[10px] text-navy-400 flex items-center gap-1">
+                <ChevronDown size={11} /> clicca riga per dettaglio BOM
+              </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="bg-navy-50 text-navy-400 font-semibold">
-                    <th className="text-left px-4 py-2.5">Piatto</th>
+                    <th className="text-left px-4 py-2.5 w-5"></th>
+                    <th className="text-left px-3 py-2.5">Piatto</th>
                     <th className="text-right px-3 py-2.5">Prezzo</th>
-                    <th className="text-right px-3 py-2.5">Food Cost%</th>
-                    <th className="text-right px-3 py-2.5">Margine%</th>
+                    <th className="text-right px-3 py-2.5">Costo BOM</th>
+                    <th className="text-right px-3 py-2.5">FC%</th>
                     <th className="text-right px-3 py-2.5">Qty 90gg</th>
                     <th className="text-center px-3 py-2.5">Trend</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {dishes.map((d, i) => (
-                    <tr key={d.id} className={`border-t border-navy-50 hover:bg-navy-50/50 transition-colors ${i % 2 === 0 ? '' : 'bg-white'}`}>
-                      <td className="px-4 py-2.5 flex items-center gap-2">
-                        <FlagDot flag={d.flag} />
-                        <span className="font-medium text-navy-800">{d.name}</span>
-                        <span className="badge badge-gray capitalize">{d.category}</span>
-                      </td>
-                      <td className="text-right px-3 py-2.5 text-navy-700">€{d.price.toFixed(0)}</td>
-                      <td className={`text-right px-3 py-2.5 font-semibold ${d.food_cost_pct > 40 ? 'text-red-600' : d.food_cost_pct > 30 ? 'text-amber-600' : 'text-emerald-600'}`}>
-                        {d.food_cost_pct.toFixed(1)}%
-                      </td>
-                      <td className="text-right px-3 py-2.5 text-navy-700">{d.margin_pct.toFixed(1)}%</td>
-                      <td className="text-right px-3 py-2.5 text-navy-600">{d.qty_90d}</td>
-                      <td className="text-center px-3 py-2.5">
-                        <div className="flex items-center justify-center gap-1">
-                          <TrendIcon pct={d.trend_pct} />
-                          <span className={`text-[10px] font-medium ${d.trend_pct > 3 ? 'text-emerald-600' : d.trend_pct < -3 ? 'text-red-600' : 'text-navy-400'}`}>
-                            {d.trend_pct > 0 ? '+' : ''}{d.trend_pct.toFixed(1)}%
-                          </span>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                  {dishes.map((d, i) => {
+                    const isOpen = expandedRows.has(d.id)
+                    return (
+                      <>
+                        <tr
+                          key={d.id}
+                          onClick={() => toggleRow(d.id)}
+                          className={`border-t border-navy-50 cursor-pointer hover:bg-navy-50/60 transition-colors ${i % 2 === 0 ? '' : 'bg-white'} ${isOpen ? 'bg-navy-50/50' : ''}`}
+                        >
+                          <td className="px-3 py-2.5 text-navy-400">
+                            {isOpen
+                              ? <ChevronDown size={13} className="text-navy-500" />
+                              : <ChevronRight size={13} />
+                            }
+                          </td>
+                          <td className="px-3 py-2.5">
+                            <div className="flex items-center gap-2">
+                              <FlagDot flag={d.flag} />
+                              <span className="font-medium text-navy-800">{d.name}</span>
+                              <span className="badge badge-gray capitalize">{d.category}</span>
+                            </div>
+                          </td>
+                          <td className="text-right px-3 py-2.5 text-navy-700">€{d.price.toFixed(0)}</td>
+                          <td className="text-right px-3 py-2.5 text-navy-600">€{d.total_cost?.toFixed(2)}</td>
+                          <td className={`text-right px-3 py-2.5 font-semibold ${d.food_cost_pct > 40 ? 'text-red-600' : d.food_cost_pct > 30 ? 'text-amber-600' : 'text-emerald-600'}`}>
+                            {d.food_cost_pct?.toFixed(1)}%
+                          </td>
+                          <td className="text-right px-3 py-2.5 text-navy-600">{d.qty_90d}</td>
+                          <td className="text-center px-3 py-2.5">
+                            <div className="flex items-center justify-center gap-1">
+                              <TrendIcon pct={d.trend_pct} />
+                              <span className={`text-[10px] font-medium ${d.trend_pct > 3 ? 'text-emerald-600' : d.trend_pct < -3 ? 'text-red-600' : 'text-navy-400'}`}>
+                                {d.trend_pct > 0 ? '+' : ''}{d.trend_pct?.toFixed(1)}%
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+                        {isOpen && <BomRow key={`bom-${d.id}`} dish={d} />}
+                      </>
+                    )
+                  })}
                 </tbody>
               </table>
             </div>
@@ -285,7 +360,7 @@ export default function RevenueAgent() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-white">Revenue AI Consultant</p>
-                <p className="text-[10px] text-navy-400">GPT-4o · Web search · Dati interni</p>
+                <p className="text-[10px] text-navy-400">GPT-4o · BOM · Web search · Simulazione piatti</p>
               </div>
               <span className="ml-auto w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             </div>
@@ -317,7 +392,7 @@ export default function RevenueAgent() {
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage()}
                   disabled={streaming}
-                  placeholder="Es: Analizza il Carpaccio Wagyu..."
+                  placeholder="Es: Simula risotto tartufo nero 18 min…"
                   className="flex-1 bg-navy-50 border border-navy-100 rounded-xl px-3.5 py-2 text-sm text-navy-800
                              placeholder:text-navy-400 focus:outline-none focus:border-navy-400 transition-colors
                              disabled:opacity-60"
@@ -335,11 +410,12 @@ export default function RevenueAgent() {
               </div>
               <div className="flex gap-2 mt-2 flex-wrap">
                 {[
-                  'Quali piatti rimuovere?',
+                  'Quali piatti hanno FC% più alto?',
+                  'Simula nuovo piatto: branzino al sale, 300g branzino, 20 min',
                   'Cerca trend 2025 cucina italiana',
-                  'Prezzi Branzino su Gambero Rosso',
+                  'Quali piatti rimuovere?',
                 ].map(q => (
-                  <button key={q} onClick={() => { setInput(q); }}
+                  <button key={q} onClick={() => { setInput(q) }}
                     className="text-[10px] bg-navy-50 hover:bg-navy-100 text-navy-500 px-2.5 py-1 rounded-lg border border-navy-200 transition-colors">
                     {q}
                   </button>
@@ -360,10 +436,9 @@ export default function RevenueAgent() {
           >
             <div className="flex items-center gap-2">
               <Sparkles size={16} className="text-gold-500" />
-              <h2 className="text-lg font-bold text-navy-800">Raccomandazioni AI</h2>
+              <h2 className="text-lg font-bold text-navy-800">Raccomandazioni AI (basate su BOM reale)</h2>
             </div>
 
-            {/* Insight */}
             {analysis.insight_generale && (
               <div className="card bg-navy-50 border-navy-200">
                 <p className="text-sm font-semibold text-navy-700 mb-1">Insight Generale</p>
@@ -372,7 +447,6 @@ export default function RevenueAgent() {
             )}
 
             <div className="grid md:grid-cols-2 gap-4">
-              {/* Spingere */}
               {analysis.spingere?.length > 0 && (
                 <div className="card border-l-4 border-l-emerald-500">
                   <div className="flex items-center gap-2 mb-3">
@@ -391,7 +465,6 @@ export default function RevenueAgent() {
                 </div>
               )}
 
-              {/* Rimuovere */}
               {analysis.rimuovere?.length > 0 && (
                 <div className="card border-l-4 border-l-red-500">
                   <div className="flex items-center gap-2 mb-3">
@@ -410,7 +483,6 @@ export default function RevenueAgent() {
                 </div>
               )}
 
-              {/* Prezzi */}
               {analysis.aggiustare_prezzo?.length > 0 && (
                 <div className="card border-l-4 border-l-amber-500">
                   <div className="flex items-center gap-2 mb-3">
@@ -434,7 +506,6 @@ export default function RevenueAgent() {
                 </div>
               )}
 
-              {/* Sotto marginalità */}
               {analysis.sotto_marginalita?.length > 0 && (
                 <div className="card border-l-4 border-l-red-400">
                   <div className="flex items-center gap-2 mb-3">
