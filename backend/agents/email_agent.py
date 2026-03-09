@@ -299,6 +299,30 @@ MOCK_EMAILS = [
         "ai_reply": None,
         "escalation_reason": None,
     },
+    {
+        "id": "mock_p6",
+        "from": "giulia.moretti@gmail.com",
+        "to": ["info@yatobesthotel.it"],
+        "subject": "Menu ristorante e prezzi",
+        "body": "Buonasera! Saremo ospiti dal 20 al 23 gennaio e vorremmo cenare al ristorante dell'hotel almeno due sere. Potreste inviarmi il menu con i prezzi? Siamo in tre adulti e una bambina di 7 anni. Ci sono piatti adatti ai bambini? Grazie.",
+        "received_at": "2025-01-02T18:40:00",
+        "status": "pending",
+        "source": "mock",
+        "ai_reply": None,
+        "escalation_reason": None,
+    },
+    {
+        "id": "mock_p7",
+        "from": "thomas.mueller@gmail.com",
+        "to": ["info@yatobesthotel.it"],
+        "subject": "Vegetarian menu options",
+        "body": "Hello, my wife and I will be staying for 3 nights in February. We are both vegetarian. Could you please tell me which dishes at your restaurant are vegetarian? Also, are there any vegan options? Thank you very much.",
+        "received_at": "2025-01-03T09:15:00",
+        "status": "pending",
+        "source": "mock",
+        "ai_reply": None,
+        "escalation_reason": None,
+    },
 ]
 
 
@@ -310,15 +334,39 @@ class EmailAgent:
         with open(DATA_DIR / "menu.json", encoding="utf-8") as f:
             self.menu_data = json.load(f)
 
-    def _build_system_prompt(self) -> str:
-        allergens_by_dish = []
+    def _build_menu_text(self) -> str:
+        """Produce a structured menu text organized by category — no cost data."""
+        cat_labels = {
+            "antipasto": "ANTIPASTI",
+            "primo":     "PRIMI PIATTI",
+            "secondo":   "SECONDI PIATTI",
+            "dolce":     "DOLCI",
+        }
+        # Group dishes by category preserving order
+        by_cat: dict = {}
         for dish in self.menu_data["dishes"]:
-            allergens_by_dish.append(
-                f"- {dish['name']} (€{dish['price']:.0f}): allergeni: {', '.join(dish['allergens']) if dish['allergens'] else 'nessuno'}"
-                f"{' | vegetariano' if dish.get('vegetarian') else ''}"
-                f"{' | vegano' if dish.get('vegan') else ''}"
-            )
-        allergens_text = "\n".join(allergens_by_dish)
+            cat = dish["category"]
+            by_cat.setdefault(cat, []).append(dish)
+
+        lines = []
+        for cat, dishes in by_cat.items():
+            lines.append(f"\n▸ {cat_labels.get(cat, cat.upper())}")
+            for d in dishes:
+                allergens = ", ".join(d["allergens"]) if d.get("allergens") else "nessuno"
+                tags = []
+                if d.get("vegetarian"): tags.append("vegetariano")
+                if d.get("vegan"):      tags.append("vegano")
+                tag_str = f" | {', '.join(tags)}" if tags else ""
+                wine    = f" | Abbinamento: {d['wine_pairing']}" if d.get("wine_pairing") else ""
+                lines.append(
+                    f"  • {d['name']} — €{d['price']:.0f}\n"
+                    f"    {d['description']}\n"
+                    f"    Allergeni: {allergens}{tag_str}{wine}"
+                )
+        return "\n".join(lines)
+
+    def _build_system_prompt(self) -> str:
+        menu_text = self._build_menu_text()
 
         return f"""Sei l'assistente virtuale professionale del {self.hotel_info['name']}, hotel {self.hotel_info['stars']} stelle a {self.hotel_info['location']['city']}.
 
@@ -327,14 +375,16 @@ Rispondi a email degli ospiti in italiano (o nella lingua dell'ospite se scrive 
 ═══ DATI HOTEL ═══
 {json.dumps(self.hotel_info, ensure_ascii=False, indent=2)}
 
-═══ ALLERGENI MENU RISTORANTE YATO ═══
-{allergens_text}
+═══ MENU RISTORANTE YATO — Chef {self.menu_data['restaurant']['chef']} ═══
+{menu_text}
 
 ═══ REGOLE ═══
-1. Rispondi SOLO a richieste nel tuo perimetro:
+1. Rispondi AUTOMATICAMENTE (action: auto_reply) a richieste nel tuo perimetro:
    • Orari check-in / check-out / early check-in / late check-out
    • Parcheggio (disponibilità, prezzo, ricarica EV)
-   • Menu, allergeni, intolleranze alimentari
+   • Menu completo: piatti, prezzi, descrizioni, categorie, abbinamenti vino
+   • Allergeni e intolleranze alimentari (glutine, latticini, pesce, crostacei, frutta a guscio, uova…)
+   • Piatti vegetariani e vegani
    • Policy cancellazione
    • Richiesta fattura / dati fiscali
    • Servizi hotel (colazione, ristorante, spa, wifi, etc.)
@@ -346,10 +396,14 @@ Rispondi a email degli ospiti in italiano (o nella lingua dell'ospite se scrive 
    • Domande su prenotazioni specifiche con numero (#YAT-XXXX)
    • Richieste complesse che richiedono verifica manuale
 
-3. Tono: professionale, caldo, conciso. No frasi generiche tipo "ci scusiamo per l'inconveniente".
-4. Firma sempre: "Con cordiali saluti,\\nTeam {self.hotel_info['name']}"
-5. Usa SOLO le informazioni fornite, non inventare nulla.
-6. Per le email in ESCALATION genera sempre una bozza di risposta con segnaposto
+3. IMPORTANTE — argomenti vietati nella risposta automatica:
+   • NON rivelare mai costi di produzione, food cost, margini o prezzi di acquisto degli ingredienti
+   • Parla solo di prezzi di vendita al cliente (quelli indicati nel menu)
+
+4. Tono: professionale, caldo, conciso. No frasi generiche tipo "ci scusiamo per l'inconveniente".
+5. Firma sempre: "Con cordiali saluti,\\nTeam {self.hotel_info['name']}"
+6. Usa SOLO le informazioni fornite, non inventare nulla.
+7. Per le email in ESCALATION genera sempre una bozza di risposta con segnaposto
    da compilare manualmente dallo staff:
    • [NOME_OSPITE] → nome del cliente (ricavalo dall'email se disponibile)
    • [NOME_RESPONSABILE] → responsabile/manager dell'hotel
