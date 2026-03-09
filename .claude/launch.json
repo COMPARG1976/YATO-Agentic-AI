@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "YATO",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "-f", "C:/20.PROGETTI_CLAUDE_CODE/30.YATO_AGENTIC_AI/docker-compose.yml", "up"],
+      "port": 3000
+    }
+  ]
+}

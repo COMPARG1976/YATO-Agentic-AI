@@ -1,0 +1,278 @@
+{
+  "period": {
+    "from": "2024-10-01",
+    "to": "2024-12-31",
+    "days": 92
+  },
+  "totals": {
+    "total_covers": 4968,
+    "total_orders": 11247,
+    "total_revenue": 187432.00,
+    "avg_covers_per_day": 54,
+    "avg_ticket_per_cover": 37.73
+  },
+  "summary": {
+    "ANT001": {
+      "name": "Bruschetta al Pomodoro",
+      "qty_90d": 412,
+      "revenue_90d": 3708.00,
+      "food_cost_total": 906.40,
+      "margin_total": 2801.60,
+      "avg_qty_day": 4.5,
+      "avg_actual_prep_min": 7.8,
+      "trend": "stable",
+      "trend_pct": 2.1
+    },
+    "ANT002": {
+      "name": "Vitello Tonnato",
+      "qty_90d": 287,
+      "revenue_90d": 4592.00,
+      "food_cost_total": 1469.44,
+      "margin_total": 3122.56,
+      "avg_qty_day": 3.1,
+      "avg_actual_prep_min": 5.2,
+      "trend": "down",
+      "trend_pct": -8.3
+    },
+    "ANT003": {
+      "name": "Carpaccio di Manzo Wagyu",
+      "qty_90d": 143,
+      "revenue_90d": 3432.00,
+      "food_cost_total": 1407.12,
+      "margin_total": 2024.88,
+      "avg_qty_day": 1.6,
+      "avg_actual_prep_min": 10.5,
+      "trend": "down",
+      "trend_pct": -14.2
+    },
+    "ANT004": {
+      "name": "Antipasto Misto di Mare",
+      "qty_90d": 334,
+      "revenue_90d": 7348.00,
+      "food_cost_total": 2057.44,
+      "margin_total": 5290.56,
+      "avg_qty_day": 3.6,
+      "avg_actual_prep_min": 13.1,
+      "trend": "up",
+      "trend_pct": 11.7
+    },
+    "PRI001": {
+      "name": "Tagliatelle al Ragù Bolognese",
+      "qty_90d": 623,
+      "revenue_90d": 11214.00,
+      "food_cost_total": 2467.08,
+      "margin_total": 8746.92,
+      "avg_qty_day": 6.8,
+      "avg_actual_prep_min": 11.8,
+      "trend": "up",
+      "trend_pct": 18.4
+    },
+    "PRI002": {
+      "name": "Risotto ai Funghi Porcini",
+      "qty_90d": 498,
+      "revenue_90d": 10956.00,
+      "food_cost_total": 3067.68,
+      "margin_total": 7888.32,
+      "avg_qty_day": 5.4,
+      "avg_actual_prep_min": 19.2,
+      "trend": "up",
+      "trend_pct": 9.6
+    },
+    "PRI003": {
+      "name": "Spaghetti alle Vongole",
+      "qty_90d": 356,
+      "revenue_90d": 7832.00,
+      "food_cost_total": 2819.52,
+      "margin_total": 5012.48,
+      "avg_qty_day": 3.9,
+      "avg_actual_prep_min": 15.8,
+      "trend": "stable",
+      "trend_pct": -1.2
+    },
+    "PRI004": {
+      "name": "Gnocchi al Gorgonzola e Noci",
+      "qty_90d": 289,
+      "revenue_90d": 4913.00,
+      "food_cost_total": 1228.25,
+      "margin_total": 3684.75,
+      "avg_qty_day": 3.1,
+      "avg_actual_prep_min": 14.3,
+      "trend": "stable",
+      "trend_pct": 3.4
+    },
+    "PRI005": {
+      "name": "Minestrone della Tradizione",
+      "qty_90d": 124,
+      "revenue_90d": 1736.00,
+      "food_cost_total": 347.20,
+      "margin_total": 1388.80,
+      "avg_qty_day": 1.3,
+      "avg_actual_prep_min": 9.8,
+      "trend": "down",
+      "trend_pct": -22.1
+    },
+    "PRI006": {
+      "name": "Tortellini in Brodo",
+      "qty_90d": 198,
+      "revenue_90d": 3168.00,
+      "food_cost_total": 792.00,
+      "margin_total": 2376.00,
+      "avg_qty_day": 2.2,
+      "avg_actual_prep_min": 10.1,
+      "trend": "up",
+      "trend_pct": 7.2
+    },
+    "SEC001": {
+      "name": "Ossobuco alla Milanese",
+      "qty_90d": 267,
+      "revenue_90d": 9078.00,
+      "food_cost_total": 3812.76,
+      "margin_total": 5265.24,
+      "avg_qty_day": 2.9,
+      "avg_actual_prep_min": 21.3,
+      "trend": "stable",
+      "trend_pct": 1.8
+    },
+    "SEC002": {
+      "name": "Bistecca alla Fiorentina (400g)",
+      "qty_90d": 112,
+      "revenue_90d": 6496.00,
+      "food_cost_total": 3118.08,
+      "margin_total": 3377.92,
+      "avg_qty_day": 1.2,
+      "avg_actual_prep_min": 27.6,
+      "trend": "down",
+      "trend_pct": -19.3
+    },
+    "SEC003": {
+      "name": "Cotoletta alla Milanese",
+      "qty_90d": 445,
+      "revenue_90d": 13350.00,
+      "food_cost_total": 4272.00,
+      "margin_total": 9078.00,
+      "avg_qty_day": 4.8,
+      "avg_actual_prep_min": 18.7,
+      "trend": "up",
+      "trend_pct": 14.2
+    },
+    "SEC004": {
+      "name": "Saltimbocca alla Romana",
+      "qty_90d": 312,
+      "revenue_90d": 8424.00,
+      "food_cost_total": 2359.44,
+      "margin_total": 6064.56,
+      "avg_qty_day": 3.4,
+      "avg_actual_prep_min": 12.4,
+      "trend": "up",
+      "trend_pct": 6.7
+    },
+    "SEC005": {
+      "name": "Branzino al Forno con Verdure",
+      "qty_90d": 234,
+      "revenue_90d": 8424.00,
+      "food_cost_total": 3032.64,
+      "margin_total": 5391.36,
+      "avg_qty_day": 2.5,
+      "avg_actual_prep_min": 23.8,
+      "trend": "stable",
+      "trend_pct": -3.1
+    },
+    "SEC006": {
+      "name": "Tagliata di Manzo al Rosmarino",
+      "qty_90d": 378,
+      "revenue_90d": 12096.00,
+      "food_cost_total": 3507.84,
+      "margin_total": 8588.16,
+      "avg_qty_day": 4.1,
+      "avg_actual_prep_min": 15.2,
+      "trend": "up",
+      "trend_pct": 21.3
+    },
+    "DES001": {
+      "name": "Tiramisù della Casa",
+      "qty_90d": 534,
+      "revenue_90d": 5340.00,
+      "food_cost_total": 961.20,
+      "margin_total": 4378.80,
+      "avg_qty_day": 5.8,
+      "avg_actual_prep_min": 4.9,
+      "trend": "up",
+      "trend_pct": 13.8
+    },
+    "DES002": {
+      "name": "Panna Cotta ai Frutti di Bosco",
+      "qty_90d": 467,
+      "revenue_90d": 4203.00,
+      "food_cost_total": 630.45,
+      "margin_total": 3572.55,
+      "avg_qty_day": 5.1,
+      "avg_actual_prep_min": 4.1,
+      "trend": "up",
+      "trend_pct": 9.2
+    },
+    "DES003": {
+      "name": "Cannoli Siciliani",
+      "qty_90d": 298,
+      "revenue_90d": 2682.00,
+      "food_cost_total": 590.04,
+      "margin_total": 2091.96,
+      "avg_qty_day": 3.2,
+      "avg_actual_prep_min": 5.8,
+      "trend": "stable",
+      "trend_pct": 0.8
+    },
+    "DES004": {
+      "name": "Semifreddo al Pistacchio di Bronte",
+      "qty_90d": 187,
+      "revenue_90d": 2057.00,
+      "food_cost_total": 452.54,
+      "margin_total": 1604.46,
+      "avg_qty_day": 2.0,
+      "avg_actual_prep_min": 5.2,
+      "trend": "down",
+      "trend_pct": -7.4
+    }
+  },
+  "pairings": [
+    {"dish1": "PRI001", "dish2": "DES001", "count": 234, "label": "Tagliatelle → Tiramisù"},
+    {"dish1": "ANT004", "dish2": "PRI002", "count": 198, "label": "Antipasto Mare → Risotto Porcini"},
+    {"dish1": "PRI002", "dish2": "DES002", "count": 187, "label": "Risotto Porcini → Panna Cotta"},
+    {"dish1": "ANT001", "dish2": "PRI001", "count": 176, "label": "Bruschetta → Tagliatelle"},
+    {"dish1": "SEC003", "dish2": "DES001", "count": 165, "label": "Cotoletta → Tiramisù"},
+    {"dish1": "PRI003", "dish2": "SEC005", "count": 142, "label": "Vongole → Branzino"},
+    {"dish1": "ANT002", "dish2": "SEC004", "count": 138, "label": "Vitello Tonnato → Saltimbocca"},
+    {"dish1": "SEC006", "dish2": "DES003", "count": 127, "label": "Tagliata → Cannoli"},
+    {"dish1": "PRI004", "dish2": "DES002", "count": 119, "label": "Gnocchi Gorgonzola → Panna Cotta"},
+    {"dish1": "ANT004", "dish2": "SEC005", "count": 112, "label": "Antipasto Mare → Branzino"},
+    {"dish1": "SEC001", "dish2": "DES001", "count": 108, "label": "Ossobuco → Tiramisù"},
+    {"dish1": "PRI006", "dish2": "SEC001", "count": 98, "label": "Tortellini → Ossobuco"}
+  ],
+  "monthly_breakdown": {
+    "2024-10": {
+      "ANT001": 127, "ANT002": 98, "ANT003": 52, "ANT004": 103,
+      "PRI001": 189, "PRI002": 154, "PRI003": 112, "PRI004": 87, "PRI005": 48, "PRI006": 59,
+      "SEC001": 89, "SEC002": 42, "SEC003": 134, "SEC004": 97, "SEC005": 78, "SEC006": 108,
+      "DES001": 158, "DES002": 142, "DES003": 94, "DES004": 67
+    },
+    "2024-11": {
+      "ANT001": 142, "ANT002": 97, "ANT003": 48, "ANT004": 118,
+      "PRI001": 214, "PRI002": 172, "PRI003": 124, "PRI004": 99, "PRI005": 41, "PRI006": 68,
+      "SEC001": 92, "SEC002": 37, "SEC003": 156, "SEC004": 108, "SEC005": 79, "SEC006": 134,
+      "DES001": 184, "DES002": 161, "DES003": 102, "DES004": 63
+    },
+    "2024-12": {
+      "ANT001": 143, "ANT002": 92, "ANT003": 43, "ANT004": 113,
+      "PRI001": 220, "PRI002": 172, "PRI003": 120, "PRI004": 103, "PRI005": 35, "PRI006": 71,
+      "SEC001": 86, "SEC002": 33, "SEC003": 155, "SEC004": 107, "SEC005": 77, "SEC006": 136,
+      "DES001": 192, "DES002": 164, "DES003": 102, "DES004": 57
+    }
+  },
+  "service_split": {
+    "lunch": 0.35,
+    "dinner": 0.65
+  },
+  "avg_table_turnover_min": {
+    "lunch": 68,
+    "dinner": 95
+  }
+}

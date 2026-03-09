@@ -1,0 +1,133 @@
+{
+  "name": "YATO BEST HOTEL",
+  "stars": 4,
+  "location": {
+    "address": "Via Montenapoleone 12",
+    "city": "Milano",
+    "zip": "20121",
+    "country": "Italia"
+  },
+  "contacts": {
+    "phone": "+39 02 76001234",
+    "email": "info@yatobesthotel.it",
+    "website": "www.yatobesthotel.it",
+    "reception": "24/7"
+  },
+  "policies": {
+    "check_in": {
+      "time": "14:00",
+      "early_check_in": {
+        "available": true,
+        "price": "€35",
+        "from": "10:00",
+        "note": "soggetto a disponibilità, richiedere almeno 24h prima"
+      }
+    },
+    "check_out": {
+      "time": "11:00",
+      "late_check_out": {
+        "available": true,
+        "price": "€35",
+        "until": "14:00",
+        "note": "soggetto a disponibilità, richiedere entro le 9:00 del giorno di partenza"
+      }
+    },
+    "cancellation": {
+      "free_until": "48 ore prima dell'arrivo entro le 18:00",
+      "late_penalty": "1 notte (importo della prima notte del soggiorno)",
+      "no_show_penalty": "100% del soggiorno completo",
+      "special_rates_note": "Le tariffe non rimborsabili (Early Booking, Flash Sale) non prevedono cancellazione né modifica",
+      "how_to_cancel": "Tramite link nella email di conferma prenotazione oppure contattando la reception al +39 02 76001234"
+    },
+    "parking": {
+      "available": true,
+      "type": "Garage coperto convenzionato (Garage Montenapoleone)",
+      "distance": "50 metri dall'hotel",
+      "price_per_night": "€22",
+      "reservation": "Obbligatoria, contattare la reception con almeno 48h di anticipo",
+      "electric_charging": true,
+      "total_spaces": 45,
+      "valet_available": true,
+      "valet_price": "€35/notte"
+    },
+    "pets": {
+      "allowed": true,
+      "max_weight_kg": 10,
+      "daily_fee": "€15",
+      "note": "Cani e gatti ammessi, fornire certificato vaccinazioni"
+    },
+    "smoking": "Vietato in tutta la struttura. Area fumatori esterna disponibile nel giardino interno."
+  },
+  "services": {
+    "breakfast": {
+      "included_in_rate": true,
+      "location": "Sala Aurora, piano terra",
+      "hours_weekday": "07:00 - 10:30",
+      "hours_weekend": "07:30 - 11:00",
+      "type": "Buffet italiano con angolo caldo e pasticceria artigianale"
+    },
+    "restaurant": {
+      "name": "Ristorante YATO",
+      "cuisine": "Italiana",
+      "lunch": "12:30 - 14:30",
+      "dinner": "19:30 - 22:30",
+      "closed_day": "Lunedì",
+      "reservation": "Consigliata, disponibile in reception o via email",
+      "dress_code": "Smart casual"
+    },
+    "bar": {
+      "name": "Bar Lounge YATO",
+      "hours": "11:00 - 01:00",
+      "happy_hour": "18:00 - 20:00"
+    },
+    "spa": {
+      "available": true,
+      "name": "YATO Wellness",
+      "hours": "09:00 - 21:00",
+      "booking": "Consigliata, contattare la reception"
+    },
+    "gym": {
+      "available": true,
+      "hours": "06:00 - 23:00",
+      "access": "Gratuito per tutti gli ospiti"
+    },
+    "concierge": "Disponibile 24/7 per prenotazioni, escursioni, transfer e consigli",
+    "wifi": "Gratuito in tutta la struttura. Rete: YATO_GUEST, password consegnata al check-in",
+    "laundry": {
+      "available": true,
+      "hours": "08:00 - 18:00",
+      "express_service": true,
+      "express_note": "Consegna entro 3 ore con supplemento €10"
+    },
+    "room_service": {
+      "available": true,
+      "hours": "07:00 - 23:00",
+      "note": "Supplemento €5 per ordini fuori dal ristorante"
+    }
+  },
+  "rooms": {
+    "categories": ["Standard", "Superior", "Deluxe", "Junior Suite", "Suite Executive"],
+    "total_rooms": 62,
+    "amenities": ["TV 4K", "Minibar", "Cassaforte", "Aria condizionata", "Bagno en-suite con doccia/vasca"]
+  },
+  "billing": {
+    "company_name": "YATO HOSPITALITY SRL",
+    "vat_number": "IT 09876543210",
+    "address": "Via Montenapoleone 12, 20121 Milano (MI)",
+    "sdi_code": "YAT0H5P",
+    "accepted_payments": ["Visa", "Mastercard", "American Express", "Bonifico bancario", "Contanti (max €4.999)"],
+    "invoice_request": "Richiedere alla reception o via email a billing@yatobesthotel.it ENTRO il check-out. Non è possibile emettere fatture dopo la partenza.",
+    "receipt_vs_invoice": "Lo scontrino fiscale viene emesso automaticamente; per fattura elettronica è necessario fornire CF/P.IVA e SDI al momento del check-in"
+  },
+  "faq": {
+    "luggage_storage": "Disponibile gratuitamente prima del check-in e fino alle 18:00 del giorno di check-out",
+    "airport_transfer": "Disponibile su prenotazione (48h anticipo): Malpensa €85, Linate €45, Bergamo €95",
+    "extra_bed": "Disponibile nelle categorie Deluxe e superiori, €40/notte, max 1 letto aggiuntivo",
+    "crib": "Disponibile gratuitamente su richiesta, per bambini fino a 2 anni",
+    "allergies_restaurant": "Il ristorante è attrezzato per gestire allergie e intolleranze. Comunicare esigenze al momento della prenotazione."
+  },
+  "allergens_info": {
+    "note": "Per informazioni sugli allergeni contattare il ristorante direttamente. Il personale di sala è formato per rispondere a qualsiasi domanda su ingredienti e preparazioni.",
+    "contact": "ristorante@yatobesthotel.it | +39 02 76001235"
+  }
+}
