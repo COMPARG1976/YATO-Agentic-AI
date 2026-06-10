@@ -351,7 +351,7 @@ export default function RevenueAgent() {
         </div>
 
         {/* Chat col */}
-        <div className="md:col-span-2 flex flex-col" style={{ minHeight: 520 }}>
+        <div className="md:col-span-2 flex flex-col sticky top-4" style={{ height: '440px' }}>
           <div className="card flex flex-col h-full gap-0 p-0 overflow-hidden">
             {/* Chat header */}
             <div className="px-5 py-3.5 bg-navy-800 flex items-center gap-3">
@@ -366,7 +366,7 @@ export default function RevenueAgent() {
             </div>
 
             {/* Messages */}
-            <div ref={chatRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-white">
+            <div ref={chatRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-white">
               {messages.map((m, i) => (
                 <div key={i} className={`flex gap-2.5 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5
